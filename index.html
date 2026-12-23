@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Salary Calculator - By Dinesh Dharth</title>
+  <style>
+    /* =========================================
+       RESET & BASE STYLES (100% Offline Pure CSS)
+       ========================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.4;
+      min-height: 100vh;
+      padding-bottom: 28px;
+    }
+
+    /* =========================================
+       TOP HEADER BANNER
+       ========================================= */
+    .app-header {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      color: #ffffff;
+      padding: 20px 16px 28px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.24);
+      text-align: center;
+    }
+
+    .app-header h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .app-header p {
+      font-size: 0.9rem;
+      opacity: 0.95;
+      margin-top: 3px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    /* =========================================
+       MAIN CONTAINER & INPUT CARDS
+       ========================================= */
+    .container {
+      width: 100%;
+      max-width: 480px;
+      margin: -16px auto 0;
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    .card-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #1e40af;
+      margin-bottom: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.mb-10 {
+      margin-bottom: 10px;
+    }
+
+    .form-group.full-span {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .days-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #1d4ed8;
+      background-color: #eff6ff;
+      border: 1px solid #dbeafe;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-top: 2px;
+    }
+
+    input[type="number"],
+    select {
+      width: 100%;
+      height: 44px;
+      padding: 0 12px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #0f172a;
+      background-color: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      padding-right: 32px;
+      cursor: pointer;
+    }
+
+    input[type="number"]:focus,
+    select:focus {
+      border-color: #1d4ed8;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    }
+
+    /* =========================================
+       SEGMENTED TOGGLE (Washing Allowance)
+       ========================================= */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 10px 0;
+      padding: 8px 0;
+      border-top: 1px dashed #e2e8f0;
+      border-bottom: 1px dashed #e2e8f0;
+      gap: 10px;
+    }
+
+    .toggle-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .segmented-control {
+      display: inline-flex;
+      background-color: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 5px rgba(29, 78, 216, 0.25);
+    }
+
+    /* =========================================
+       LIVE 12% AUTO DEDUCTION BOX
+       ========================================= */
+    .live-ded-box {
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .live-ded-val {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =========================================
+       FORM ACTION BAR
+       ========================================= */
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .btn {
+      height: 46px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-reset {
+      flex: 1;
+      background-color: #e2e8f0;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-calculate {
+      flex: 2;
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+    }
+
+    /* =========================================
+       RESULT POP-UP MODAL (Compact Single-Screen)
+       ========================================= */
+    .modal-overlay {
+      display: none; /* Hidden by default on page load */
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 9999;
+      background-color: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: #ffffff;
+      border-radius: 18px;
+      width: 92%;
+      max-width: 400px;
+      padding: 12px 14px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.3);
+      animation: modalPop 0.2s ease-out;
+    }
+
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: scale(0.94) translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* Modal Header */
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+      gap: 6px;
+    }
+
+    .modal-header-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .modal-badge {
+      font-size: 11px;
+      font-weight: 600;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .modal-close-x {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background-color: #f1f5f9;
+      color: #475569;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-close-x:active {
+      background-color: #e2e8f0;
+    }
+
+    /* Net Salary Hero Banner */
+    .net-banner {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+      color: #ffffff;
+      margin-bottom: 8px;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22);
+    }
+
+    .net-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.9;
+    }
+
+    .net-value {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Result Cards inside Modal */
+    .result-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .result-card.ded-card {
+      margin-bottom: 10px;
+    }
+
+    .result-card-head {
+      background-color: #f8fafc;
+      padding: 5px 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #1e40af;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 10px;
+      font-size: 12.5px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .result-row .row-label {
+      color: #334155;
+      font-weight: 500;
+    }
+
+    .result-row .row-val {
+      font-weight: 700;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .result-row.auto-row {
+      background-color: #f0f9ff;
+    }
+
+    .result-row.auto-row .row-label {
+      color: #1e3a8a;
+      font-weight: 600;
+    }
+
+    .result-row.auto-row .row-val {
+      color: #1d4ed8;
+    }
+
+    .result-row.total-earn {
+      background-color: #eff6ff;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      border-bottom: none;
+    }
+
+    .result-row.total-earn .row-label,
+    .result-row.total-earn .row-val {
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .result-row.total-ded {
+      background-color: #fef2f2;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      border-bottom: none;
+    }
+
+    .result-row.total-ded .row-label,
+    .result-row.total-ded .row-val {
+      font-weight: 700;
+      color: #b91c1c;
+    }
+
+    /* Modal Bottom Buttons */
+    .modal-footer {
+      display: flex;
+      gap: 10px;
+    }
+
+    .modal-btn-copy {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+
+    .modal-btn-close {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+    }
+
+    .modal-btn-copy:active,
+    .modal-btn-close:active {
+      transform: scale(0.98);
+    }
+
+    /* Toast Feedback */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 10000;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header Banner -->
+  <header class="app-header">
+    <h1>Salary Calculator</h1>
+    <p>By Dinesh Dharth</p>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- Card 1: Month & Days -->
+    <section class="card">
+      <div class="card-title">Month &amp; Days</div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="salaryMonth">Salary Month</label>
+          <select id="salaryMonth"></select>
+          <span class="days-badge" id="salaryDaysBadge">31 Days</span>
+        </div>
+        <div class="form-group">
+          <label for="opMonth">OP Month</label>
+          <select id="opMonth"></select>
+          <span class="days-badge" id="opDaysBadge">30 Days</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Card 2: Pay & Attendance Inputs -->
+    <section class="card">
+      <div class="card-title">Pay &amp; Attendance</div>
+
+      <div class="form-group">
+        <label for="basicInput">Basic Pay (₹)</label>
+        <input type="number" id="basicInput" inputmode="decimal" value="35500" placeholder="Enter Basic Pay" />
+      </div>
+
+      <div class="toggle-row">
+        <span class="toggle-label">Washing Allowance (₹45)</span>
+        <div class="segmented-control" role="group" aria-label="Washing Allowance">
+          <button type="button" class="seg-btn active" id="btnYes">YES</button>
+          <button type="button" class="seg-btn" id="btnNo">NO</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="odInput">Overdue (OD) Days</label>
+          <input type="number" id="odInput" inputmode="decimal" step="any" value="0" placeholder="0" />
+        </div>
+        <div class="form-group">
+          <label for="abInput">Absent (AB) Days</label>
+          <input type="number" id="abInput" inputmode="decimal" step="any" value="0" placeholder="0" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Card 3: Deductions -->
+    <section class="card">
+      <div class="card-title">Deductions</div>
+
+      <div class="live-ded-box">
+        <span>12% (Auto)</span>
+        <span class="live-ded-val" id="liveDed12">₹0</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="rghsInput">RGHS (₹)</label>
+          <input type="number" id="rghsInput" inputmode="decimal" value="440" placeholder="0" />
+        </div>
+        <div class="form-group">
+          <label for="volInput">VOL (₹)</label>
+          <input type="number" id="volInput" inputmode="decimal" value="0" placeholder="0" />
+        </div>
+        <div class="form-group">
+          <label for="loanInput">LOAN (₹)</label>
+          <input type="number" id="loanInput" inputmode="decimal" value="0" placeholder="0" />
+        </div>
+        <div class="form-group">
+          <label for="licInput">LIC (₹)</label>
+          <input type="number" id="licInput" inputmode="decimal" value="0" placeholder="0" />
+        </div>
+        <div class="form-group full-span">
+          <label for="oneTimeInput">One Time Deduct (₹)</label>
+          <input type="number" id="oneTimeInput" inputmode="decimal" value="0" placeholder="0" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Action Bar -->
+    <div class="form-actions">
+      <button type="button" class="btn btn-reset" id="resetBtn">Reset</button>
+      <button type="button" class="btn btn-calculate" id="calcBtn">Calculate Result</button>
+    </div>
+
+  </main>
+
+  <!-- Result Pop-up Modal -->
+  <div class="modal-overlay" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <span class="modal-title" id="modalTitle">Salary Result</span>
+          <span class="modal-badge" id="modalBadge">DEC (31d) | OP: NOV (30d)</span>
+        </div>
+        <button type="button" class="modal-close-x" id="closeModalX" aria-label="Close">&times;</button>
+      </div>
+
+      <!-- Net Salary Hero Banner -->
+      <div class="net-banner">
+        <div class="net-label">NET SALARY</div>
+        <div class="net-value" id="resNet">₹0</div>
+      </div>
+
+      <!-- Card 1: Payable Earnings -->
+      <div class="result-card">
+        <div class="result-card-head">PAYABLE EARNINGS (ALL)</div>
+        <div class="result-row"><span class="row-label">BASIC</span><span class="row-val" id="resBasic">₹0</span></div>
+        <div class="result-row"><span class="row-label">DA (63%)</span><span class="row-val" id="resDa">₹0</span></div>
+        <div class="result-row"><span class="row-label">HRA (20%)</span><span class="row-val" id="resHra">₹0</span></div>
+        <div class="result-row"><span class="row-label">CCA</span><span class="row-val" id="resCca">₹0</span></div>
+        <div class="result-row"><span class="row-label">Washing Allowance</span><span class="row-val" id="resWash">₹0</span></div>
+        <div class="result-row total-earn"><span class="row-label">TOTAL EARNINGS (ALL)</span><span class="row-val" id="resAll">₹0</span></div>
+      </div>
+
+      <!-- Card 2: Deductions -->
+      <div class="result-card ded-card">
+        <div class="result-card-head">DEDUCTIONS (DID)</div>
+        <div class="result-row auto-row"><span class="row-label">12% (Auto)</span><span class="row-val" id="resDed12">₹0</span></div>
+        <div class="result-row"><span class="row-label">RGHS</span><span class="row-val" id="resRghs">₹0</span></div>
+        <div class="result-row"><span class="row-label">VOL</span><span class="row-val" id="resVol">₹0</span></div>
+        <div class="result-row"><span class="row-label">LOAN</span><span class="row-val" id="resLoan">₹0</span></div>
+        <div class="result-row"><span class="row-label">LIC</span><span class="row-val" id="resLic">₹0</span></div>
+        <div class="result-row"><span class="row-label">One Time Deduct</span><span class="row-val" id="resOneTime">₹0</span></div>
+        <div class="result-row total-ded"><span class="row-label">TOTAL DEDUCTIONS (DID)</span><span class="row-val" id="resDid">₹0</span></div>
+      </div>
+
+      <!-- Bottom Action Buttons -->
+      <div class="modal-footer">
+        <button type="button" class="modal-btn-copy" id="copyBtn">Copy Summary</button>
+        <button type="button" class="modal-btn-close" id="closeModalBtn">Close</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Month Days Lookup
+      const MONTH_DAYS = {
+        JAN: 31, FEB: 28, MAR: 31, APR: 30,
+        MAY: 31, JUN: 30, JUL: 31, AUG: 31,
+        SEP: 30, OCT: 31, NOV: 30, DEC: 31
+      };
+
+      // DOM Elements
+      const salaryMonthEl = document.getElementById('salaryMonth');
+      const opMonthEl = document.getElementById('opMonth');
+      const salaryDaysBadge = document.getElementById('salaryDaysBadge');
+      const opDaysBadge = document.getElementById('opDaysBadge');
+
+      const basicInput = document.getElementById('basicInput');
+      const odInput = document.getElementById('odInput');
+      const abInput = document.getElementById('abInput');
+      const btnYes = document.getElementById('btnYes');
+      const btnNo = document.getElementById('btnNo');
+
+      const liveDed12El = document.getElementById('liveDed12');
+      const rghsInput = document.getElementById('rghsInput');
+      const volInput = document.getElementById('volInput');
+      const loanInput = document.getElementById('loanInput');
+      const licInput = document.getElementById('licInput');
+      const oneTimeInput = document.getElementById('oneTimeInput');
+
+      const resetBtn = document.getElementById('resetBtn');
+      const calcBtn = document.getElementById('calcBtn');
+
+      const resultModal = document.getElementById('resultModal');
+      const closeModalX = document.getElementById('closeModalX');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const copyBtn = document.getElementById('copyBtn');
+      const toastEl = document.getElementById('toast');
+
+      // App State
+      let washYes = true;
+      let lastResult = null;
+      let toastTimer = null;
+
+      // Exact Excel MROUND helper (half away from zero)
+      function mround(val) {
+        return val >= 0 ? Math.floor(val + 0.5) : -Math.floor(-val + 0.5);
+      }
+
+      // Format currency in Indian Numbering System
+      function formatINR(num) {
+        const n = Number(num) || 0;
+        return '₹' + n.toLocaleString('en-IN');
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 1800);
+      }
+
+      // Populate Month Dropdowns
+      function initMonths() {
+        Object.keys(MONTH_DAYS).forEach(function (month) {
+          const o1 = document.createElement('option');
+          o1.value = month;
+          o1.textContent = month;
+          salaryMonthEl.appendChild(o1);
+
+          const o2 = document.createElement('option');
+          o2.value = month;
+          o2.textContent = month;
+          opMonthEl.appendChild(o2);
+        });
+
+        salaryMonthEl.value = 'DEC';
+        opMonthEl.value = 'NOV';
+        updateBadgesAndLive();
+      }
+
+      function setWashing(isYes) {
+        washYes = isYes;
+        if (isYes) {
+          btnYes.classList.add('active');
+          btnNo.classList.remove('active');
+        } else {
+          btnNo.classList.add('active');
+          btnYes.classList.remove('active');
+        }
+        updateLiveDed12();
+      }
+
+      // Exact Excel Salary Calculation
+      function calculateSalary() {
+        const sMonth = salaryMonthEl.value;
+        const oMonth = opMonthEl.value;
+        const salDays = MONTH_DAYS[sMonth];
+        const opDays = MONTH_DAYS[oMonth];
+
+        const basic = parseFloat(basicInput.value) || 0;
+        const odDays = parseFloat(odInput.value) || 0;
+        const abDays = parseFloat(abInput.value) || 0;
+
+        // Full Entitlements
+        const fullBasic = basic;
+        const fullDA = mround(fullBasic * 0.63);
+        const fullHRA = mround(fullBasic * 0.20);
+        const fullCCA = basic > 0 ? (basic < 23000 ? 320 : 620) : 0;
+        const fullWash = washYes ? 45 : 0;
+
+        // Overdue (OD) divided by opDays
+        const odBasic = mround((basic / opDays) * odDays);
+        const odDA = mround(odBasic * 0.63);
+        const odHRA = mround(odBasic * 0.20);
+        const odCCA = basic > 0 ? mround(((basic < 23000 ? 320 : 620) / opDays) * odDays) : 0;
+        const odWash = mround((fullWash / opDays) * odDays);
+
+        // Absent (AB) divided by salDays
+        const abBasic = mround((basic / salDays) * abDays);
+        const abDA = mround(abBasic * 0.63);
+        const abHRA = mround(abBasic * 0.20);
+        const abCCA = basic > 0 ? mround(((basic < 23000 ? 320 : 620) / salDays) * abDays) : 0;
+        const abWash = mround((fullWash / salDays) * abDays);
+
+        // Payable Earnings
+        const payBasic = fullBasic - odBasic - abBasic;
+        const payDA = fullDA - odDA - abDA;
+        const payHRA = fullHRA - odHRA - abHRA;
+        const payCCA = fullCCA - odCCA - abCCA;
+        const payWash = fullWash - odWash - abWash;
+        const totalAll = payBasic + payDA + payHRA + payCCA + payWash;
+
+        // Deductions
+        const ded12 = mround((payBasic + payDA) * 0.12);
+        const rghs = parseFloat(rghsInput.value) || 0;
+        const vol = parseFloat(volInput.value) || 0;
+        const loan = parseFloat(loanInput.value) || 0;
+        const lic = parseFloat(licInput.value) || 0;
+        const oneTime = parseFloat(oneTimeInput.value) || 0;
+        const totalDid = ded12 + rghs + vol + loan + lic + oneTime;
+
+        // Net Salary
+        const netSalary = totalAll - totalDid;
+
+        return {
+          sMonth, oMonth, salDays, opDays, odDays, abDays,
+          payBasic, payDA, payHRA, payCCA, payWash, totalAll,
+          ded12, rghs, vol, loan, lic, oneTime, totalDid,
+          netSalary
+        };
+      }
+
+      function updateLiveDed12() {
+        const res = calculateSalary();
+        liveDed12El.textContent = formatINR(res.ded12);
+      }
+
+      function updateBadgesAndLive() {
+        salaryDaysBadge.textContent = MONTH_DAYS[salaryMonthEl.value] + ' Days';
+        opDaysBadge.textContent = MONTH_DAYS[opMonthEl.value] + ' Days';
+        updateLiveDed12();
+      }
+
+      // Open Pop-up Modal
+      function openModal() {
+        const r = calculateSalary();
+        lastResult = r;
+
+        document.getElementById('modalBadge').textContent =
+          r.sMonth + ' (' + r.salDays + 'd) | OP: ' + r.oMonth + ' (' + r.opDays + 'd)';
+        document.getElementById('resNet').textContent = formatINR(r.netSalary);
+
+        document.getElementById('resBasic').textContent = formatINR(r.payBasic);
+        document.getElementById('resDa').textContent = formatINR(r.payDA);
+        document.getElementById('resHra').textContent = formatINR(r.payHRA);
+        document.getElementById('resCca').textContent = formatINR(r.payCCA);
+        document.getElementById('resWash').textContent = formatINR(r.payWash);
+        document.getElementById('resAll').textContent = formatINR(r.totalAll);
+
+        document.getElementById('resDed12').textContent = formatINR(r.ded12);
+        document.getElementById('resRghs').textContent = formatINR(r.rghs);
+        document.getElementById('resVol').textContent = formatINR(r.vol);
+        document.getElementById('resLoan').textContent = formatINR(r.loan);
+        document.getElementById('resLic').textContent = formatINR(r.lic);
+        document.getElementById('resOneTime').textContent = formatINR(r.oneTime);
+        document.getElementById('resDid').textContent = formatINR(r.totalDid);
+
+        resultModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        resultModal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      // Copy Summary (Offline & iFrame Safe)
+      function copySummary() {
+        if (!lastResult) return;
+        const r = lastResult;
+        const lines = [
+          'SALARY RESULT (By Dinesh Dharth)',
+          'Month: ' + r.sMonth + ' (' + r.salDays + 'd) | OP: ' + r.oMonth + ' (' + r.opDays + 'd)',
+          'OD: ' + r.odDays + 'd | AB: ' + r.abDays + 'd',
+          '------------------------',
+          'PAYABLE EARNINGS (ALL):',
+          'BASIC: ' + formatINR(r.payBasic),
+          'DA (63%): ' + formatINR(r.payDA),
+          'HRA (20%): ' + formatINR(r.payHRA),
+          'CCA: ' + formatINR(r.payCCA),
+          'Washing Allowance: ' + formatINR(r.payWash),
+          'TOTAL EARNINGS (ALL): ' + formatINR(r.totalAll),
+          '------------------------',
+          'DEDUCTIONS (DID):',
+          '12% (Auto): ' + formatINR(r.ded12),
+          'RGHS: ' + formatINR(r.rghs),
+          'VOL: ' + formatINR(r.vol),
+          'LOAN: ' + formatINR(r.loan),
+          'LIC: ' + formatINR(r.lic),
+          'One Time Deduct: ' + formatINR(r.oneTime),
+          'TOTAL DEDUCTIONS (DID): ' + formatINR(r.totalDid),
+          '------------------------',
+          'NET SALARY: ' + formatINR(r.netSalary)
+        ].join('\n');
+
+        const ta = document.createElement('textarea');
+        ta.value = lines;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          const origText = copyBtn.textContent;
+          copyBtn.textContent = 'Copied!';
+          showToast('Copied!');
+          setTimeout(function () {
+            copyBtn.textContent = origText;
+          }, 1500);
+        } catch (err) {
+          showToast('Copy failed');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Reset Form
+      function resetForm() {
+        salaryMonthEl.value = 'DEC';
+        opMonthEl.value = 'NOV';
+        basicInput.value = '35500';
+        odInput.value = '0';
+        abInput.value = '0';
+        rghsInput.value = '440';
+        volInput.value = '0';
+        loanInput.value = '0';
+        licInput.value = '0';
+        oneTimeInput.value = '0';
+        setWashing(true);
+        updateBadgesAndLive();
+        showToast('Reset to Defaults');
+      }
+
+      // Event Listeners
+      salaryMonthEl.addEventListener('change', updateBadgesAndLive);
+      opMonthEl.addEventListener('change', updateBadgesAndLive);
+      basicInput.addEventListener('input', updateLiveDed12);
+      odInput.addEventListener('input', updateLiveDed12);
+      abInput.addEventListener('input', updateLiveDed12);
+
+      btnYes.addEventListener('click', function () { setWashing(true); });
+      btnNo.addEventListener('click', function () { setWashing(false); });
+
+      calcBtn.addEventListener('click', openModal);
+      resetBtn.addEventListener('click', resetForm);
+      closeModalX.addEventListener('click', closeModal);
+      closeModalBtn.addEventListener('click', closeModal);
+      copyBtn.addEventListener('click', copySummary);
+
+      // Close on backdrop tap
+      resultModal.addEventListener('click', function (e) {
+        if (e.target === resultModal) {
+          closeModal();
+        }
+      });
+
+      // Close on Escape key
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && resultModal.classList.contains('open')) {
+          closeModal();
+        }
+      });
+
+      // Initialize
+      initMonths();
+    })();
+  </script>
+</body>
+</html>
